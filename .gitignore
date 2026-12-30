@@ -1,0 +1,9 @@
+# 构建产物
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# 反编译临时文件
+*.decompiled.cs

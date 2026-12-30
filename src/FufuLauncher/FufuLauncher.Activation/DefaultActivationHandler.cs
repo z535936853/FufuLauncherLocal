@@ -1,0 +1,27 @@
+using System.Threading.Tasks;
+using FufuLauncher.Contracts.Services;
+using FufuLauncher.ViewModels;
+using Microsoft.UI.Xaml;
+
+namespace FufuLauncher.Activation;
+
+public class DefaultActivationHandler : ActivationHandler<LaunchActivatedEventArgs>
+{
+	private readonly INavigationService _navigationService;
+
+	public DefaultActivationHandler(INavigationService navigationService)
+	{
+		_navigationService = navigationService;
+	}
+
+	protected override bool CanHandleInternal(LaunchActivatedEventArgs args)
+	{
+		return _navigationService.Frame?.Content == null;
+	}
+
+	protected override async Task HandleInternalAsync(LaunchActivatedEventArgs args)
+	{
+		_navigationService.NavigateTo(typeof(MainViewModel).FullName, args.Arguments);
+		await Task.CompletedTask;
+	}
+}

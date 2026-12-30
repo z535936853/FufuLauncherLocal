@@ -1,0 +1,160 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <AssemblyName>FufuLauncher</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>netcoreapp8.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="FufuLauncher.Assets.bg.png" />
+    <EmbeddedResource Include="FufuLauncher.Assets.bg.png" LogicalName="FufuLauncher.Assets.bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\WinRT.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WinUI">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.WinUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="WinUIEx">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\WinUIEx.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.InteractiveExperiences.Projection">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.InteractiveExperiences.Projection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.AppLifecycle.Projection">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Windows.AppLifecycle.Projection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.SDK.NET">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Windows.SDK.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.ApplicationModel.Resources.Projection">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Windows.ApplicationModel.Resources.Projection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core.Projection">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Web.WebView2.Core.Projection.dll</HintPath>
+    </Reference>
+    <Reference Include="CommunityToolkit.Mvvm">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\CommunityToolkit.Mvvm.dll</HintPath>
+    </Reference>
+    <Reference Include="H.NotifyIcon.WinUI">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\H.NotifyIcon.WinUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlAgilityPack">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\HtmlAgilityPack.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="H.NotifyIcon">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\H.NotifyIcon.dll</HintPath>
+    </Reference>
+    <Reference Include="QuestPDF">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\QuestPDF.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.Tracing.TraceEvent">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Diagnostics.Tracing.TraceEvent.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\System.Management.dll</HintPath>
+    </Reference>
+    <Reference Include="protobuf-net.Core">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\protobuf-net.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="ZstdSharp">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\ZstdSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="MoonSharp.Interpreter">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\MoonSharp.Interpreter.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpCompress">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\SharpCompress.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="YamlDotNet">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\YamlDotNet.dll</HintPath>
+    </Reference>
+    <Reference Include="Markdig">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Markdig.dll</HintPath>
+    </Reference>
+    <Reference Include="AsyncKeyedLock">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\AsyncKeyedLock.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.ImageSharp">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\SixLabors.ImageSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Hashing">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\System.IO.Hashing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Graphics.Canvas.Interop">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Graphics.Canvas.Interop.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Hosting.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="ColorCode.Core">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\ColorCode.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Markdown.ColorCode">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Markdown.ColorCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Sqlite">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.EntityFrameworkCore.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options.ConfigurationExtensions">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Options.ConfigurationExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Debug">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\Microsoft.Extensions.Logging.Debug.dll</HintPath>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>E:\Game\FufuLauncher.LocalV4\protobuf-net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
