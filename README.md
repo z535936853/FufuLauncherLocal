@@ -60,6 +60,37 @@ src/FufuLauncher/
 2. 外部守护进程：监听 `YuanShen.exe` 出现 → `bettergi://start`；游戏退出 → 结束 `BetterGI.exe`。
 3. 重建可编译工程后从源码修复（工作量最大，但最干净）。
 
+## 已应用的修复：IL 补丁（方案 1，2026-12-30）
+
+- 目标文件：`E:\Game\FufuLauncher.LocalV4\FufuLauncher.dll`
+- 注入点：`FufuLauncher.Services.GameLauncherService/<LaunchGameAsync>d__46::MoveNext`，`if (gamePid > 0)` 分支的首条语句（`_quickFpsHotkeyService.NotifyGameStarted()` 之前）插入：
+  `LaunchBetterGIAsync(default(CancellationToken))` 的 fire-and-forget 调用
+- 补丁工具源码：[tools/bgi-patch/Patch.cs](tools/bgi-patch/Patch.cs)（依赖 dnlib，用 Framework csc 编译即可，无需 .NET SDK）
+
+编译与执行：
+
+```powershell
+csc /target:exe /out:patch.exe /r:dnlib.dll Patch.cs
+.\patch.exe <原始 FufuLauncher.dll> <输出 FufuLauncher.dll> [preserve|plain]
+```
+
+关键坑：新增本地变量必须使用 **ValueTypeSig**（直接取 `LaunchBetterGIAsync` 方法签名的参数类型 `bgi.MethodSig.Params[0]`），
+若用 `TypeRef.ToTypeSig()` 会写成 ClassSig，运行时报
+`Could not load type 'System.Threading.CancellationToken' from assembly 'FufuLauncher'`。
+
+备份与回滚：
+
+- 原始 DLL 备份：`E:\Game\FufuLauncher.LocalV4\_patch_backup\FufuLauncher.dll.orig`
+- 回滚：把备份覆盖回 `FufuLauncher.dll` 即可
+- 注意：启动器升级/重装会覆盖补丁，需要重新打
+
+验证结果（2026-12-30 13:44）：
+
+- 点击「启动游戏」→ `YuanShen.exe` 13:44:08 启动 → `BetterGI.exe` 13:44:12 自动启动（窗口标题「更好的原神」）
+- 当前 `BetterGIStartupDelaySeconds` = 0（排查时为验证假设改的，可在高级设置里调回）
+- `bettergi://` 协议未被修改，仍指向 `E:\download\BetterGI_v0.51.0\BetterGI\BetterGI.exe`（实为 0.69.0）
+
+
 ## 后续开发备忘
 
 - 目标框架：.NET 8 + WinUI 3 / Windows App SDK（工程内可见 `Microsoft.WinUI`、`Microsoft.WindowsAppRuntime`、`app.manifest`）。
